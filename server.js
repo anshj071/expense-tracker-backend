@@ -2,7 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const { initializeApp, cert } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
-const serviceAccount = require('./serviceAccount.json');
+
+const serviceAccount = JSON.parse(process.env.SERVICE_ACCOUNT);
 
 initializeApp({
     credential: cert(serviceAccount)
