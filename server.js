@@ -16,7 +16,8 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/expenses', async (req, res) => {
-    const snapshot = await db.collection('expenses').get();
+    const { uid } = req.query;
+    const snapshot = await db.collection('expenses').where('uid', '==', uid).get();
     const expenses = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     res.json(expenses);
 });
